@@ -8,8 +8,9 @@ st.set_page_config(
     layout="centered"
 )
 
-# Background Music
-music_url = "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"
+# Happy Birthday music + surprise sound
+music_url = "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-5.mp3"
+surprise_sound_url = "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-6.mp3"
 
 st.markdown(
     f"""
@@ -19,6 +20,24 @@ st.markdown(
     """,
     unsafe_allow_html=True,
 )
+
+
+def play_sound_effect(url):
+    st.components.v1.html(
+        f"""
+        <audio autoplay>
+            <source src="{url}" type="audio/mp3">
+        </audio>
+        <script>
+            const audio = document.querySelector('audio[autoplay]');
+            if (audio) {{
+                audio.volume = 0.6;
+                audio.play().catch(() => {{}});
+            }}
+        </script>
+        """,
+        height=0,
+    )
 
 # Custom CSS
 st.markdown("""
@@ -128,6 +147,7 @@ if name:
     # Countdown Animation
     if st.button("🎁 Open Birthday Surprise 🎁"):
 
+        play_sound_effect(surprise_sound_url)
         st.balloons()
 
         st.subheader("⏳ Preparing Your Surprise...")
